@@ -1,0 +1,17 @@
+[2026-12-07T19:30:04.402+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: eem_pipeline_monitor.check_environmental_data scheduled__2026-12-07T19:15:00+00:00 [queued]>
+[2026-12-07T19:30:04.410+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: eem_pipeline_monitor.check_environmental_data scheduled__2026-12-07T19:15:00+00:00 [queued]>
+[2026-12-07T19:30:04.411+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 2
+[2026-12-07T19:30:04.426+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): check_environmental_data> on 2026-12-07 19:15:00+00:00
+[2026-12-07T19:30:04.432+0000] {standard_task_runner.py:60} INFO - Started process 317 to run task
+[2026-12-07T19:30:04.437+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'eem_pipeline_monitor', 'check_environmental_data', 'scheduled__2026-12-07T19:15:00+00:00', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/eem_pipeline_monitor.py', '--cfg-path', '/tmp/tmpk5jv2mgk']
+[2026-12-07T19:30:04.440+0000] {standard_task_runner.py:88} INFO - Job 8: Subtask check_environmental_data
+[2026-12-07T19:30:04.518+0000] {task_command.py:423} INFO - Running <TaskInstance: eem_pipeline_monitor.check_environmental_data scheduled__2026-12-07T19:15:00+00:00 [running]> on host 7458e63031ce
+[2026-12-07T19:30:04.756+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='eem' AIRFLOW_CTX_DAG_ID='eem_pipeline_monitor' AIRFLOW_CTX_TASK_ID='check_environmental_data' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T19:15:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-07T19:15:00+00:00'
+[2026-12-07T19:30:04.772+0000] {logging_mixin.py:188} INFO - Total records: 288
+[2026-12-07T19:30:04.772+0000] {logging_mixin.py:188} INFO - Total cities: 6
+[2026-12-07T19:30:04.774+0000] {logging_mixin.py:188} INFO - Latest ingestion: 2026-12-07 18:01:15.766495+00:00
+[2026-12-07T19:30:04.775+0000] {logging_mixin.py:188} INFO - Environmental data quality and freshness checks passed.
+[2026-12-07T19:30:04.776+0000] {python.py:202} INFO - Done. Returned value was: None
+[2026-12-07T19:30:04.787+0000] {taskinstance.py:1149} INFO - Marking task as SUCCESS. dag_id=eem_pipeline_monitor, task_id=check_environmental_data, execution_date=20261207T191500, start_date=20261207T193004, end_date=20261207T193004
+[2026-12-07T19:30:04.810+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-12-07T19:30:04.832+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check

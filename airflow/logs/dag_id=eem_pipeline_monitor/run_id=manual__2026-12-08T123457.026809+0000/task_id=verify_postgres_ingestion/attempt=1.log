@@ -1,0 +1,17 @@
+[2026-12-08T12:35:07.085+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: eem_pipeline_monitor.verify_postgres_ingestion manual__2026-12-08T12:34:57.026809+00:00 [queued]>
+[2026-12-08T12:35:07.093+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: eem_pipeline_monitor.verify_postgres_ingestion manual__2026-12-08T12:34:57.026809+00:00 [queued]>
+[2026-12-08T12:35:07.094+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 2
+[2026-12-08T12:35:07.107+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): verify_postgres_ingestion> on 2026-12-08 12:34:57.026809+00:00
+[2026-12-08T12:35:07.111+0000] {standard_task_runner.py:60} INFO - Started process 647 to run task
+[2026-12-08T12:35:07.114+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'eem_pipeline_monitor', 'verify_postgres_ingestion', 'manual__2026-12-08T12:34:57.026809+00:00', '--job-id', '44', '--raw', '--subdir', 'DAGS_FOLDER/eem_pipeline_monitor.py', '--cfg-path', '/tmp/tmpq71wugt2']
+[2026-12-08T12:35:07.117+0000] {standard_task_runner.py:88} INFO - Job 44: Subtask verify_postgres_ingestion
+[2026-12-08T12:35:07.167+0000] {task_command.py:423} INFO - Running <TaskInstance: eem_pipeline_monitor.verify_postgres_ingestion manual__2026-12-08T12:34:57.026809+00:00 [running]> on host f7a0453de359
+[2026-12-08T12:35:07.390+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='eem' AIRFLOW_CTX_DAG_ID='eem_pipeline_monitor' AIRFLOW_CTX_TASK_ID='verify_postgres_ingestion' AIRFLOW_CTX_EXECUTION_DATE='2026-12-08T12:34:57.026809+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-08T12:34:57.026809+00:00'
+[2026-12-08T12:35:07.403+0000] {logging_mixin.py:188} INFO - Waiting for Spark to write records into PostgreSQL...
+[2026-12-08T12:35:07.416+0000] {logging_mixin.py:188} INFO - Weather: 0/288 | Air Quality: 0/288 | Cities: 0/6
+[2026-12-08T12:35:27.422+0000] {logging_mixin.py:188} INFO - Weather: 288/288 | Air Quality: 288/288 | Cities: 6/6
+[2026-12-08T12:35:27.423+0000] {logging_mixin.py:188} INFO - Spark ingestion verified successfully.
+[2026-12-08T12:35:27.425+0000] {python.py:202} INFO - Done. Returned value was: None
+[2026-12-08T12:35:27.438+0000] {taskinstance.py:1149} INFO - Marking task as SUCCESS. dag_id=eem_pipeline_monitor, task_id=verify_postgres_ingestion, execution_date=20261208T123457, start_date=20261208T123507, end_date=20261208T123527
+[2026-12-08T12:35:27.499+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-12-08T12:35:27.522+0000] {taskinstance.py:3312} INFO - 1 downstream tasks scheduled from follow-on schedule check

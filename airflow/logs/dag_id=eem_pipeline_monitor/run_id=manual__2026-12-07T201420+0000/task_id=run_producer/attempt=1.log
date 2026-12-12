@@ -1,0 +1,42 @@
+[2026-12-07T20:35:18.421+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: eem_pipeline_monitor.run_producer manual__2026-12-07T20:14:20+00:00 [queued]>
+[2026-12-07T20:35:18.429+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: eem_pipeline_monitor.run_producer manual__2026-12-07T20:14:20+00:00 [queued]>
+[2026-12-07T20:35:18.430+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 2
+[2026-12-07T20:35:18.444+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): run_producer> on 2026-12-07 20:14:20+00:00
+[2026-12-07T20:35:18.449+0000] {standard_task_runner.py:60} INFO - Started process 823 to run task
+[2026-12-07T20:35:18.452+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'eem_pipeline_monitor', 'run_producer', 'manual__2026-12-07T20:14:20+00:00', '--job-id', '17', '--raw', '--subdir', 'DAGS_FOLDER/eem_pipeline_monitor.py', '--cfg-path', '/tmp/tmp0qaffovo']
+[2026-12-07T20:35:18.454+0000] {standard_task_runner.py:88} INFO - Job 17: Subtask run_producer
+[2026-12-07T20:35:18.508+0000] {task_command.py:423} INFO - Running <TaskInstance: eem_pipeline_monitor.run_producer manual__2026-12-07T20:14:20+00:00 [running]> on host f7a0453de359
+[2026-12-07T20:35:18.725+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='eem' AIRFLOW_CTX_DAG_ID='eem_pipeline_monitor' AIRFLOW_CTX_TASK_ID='run_producer' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T20:14:20+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T20:14:20+00:00'
+[2026-12-07T20:35:18.727+0000] {logging_mixin.py:188} INFO - Starting Open-Meteo collection...
+[2026-12-07T20:35:18.729+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-12-07T20:35:18.729+0000] {logging_mixin.py:188} INFO - Egypt Environmental Monitor - Collection Started
+[2026-12-07T20:35:18.730+0000] {logging_mixin.py:188} INFO - Started at: 2026-12-07T20:35:18.729151+00:00
+[2026-12-07T20:35:18.731+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-12-07T20:35:18.754+0000] {logging_mixin.py:188} INFO - Fetching weather data...
+[2026-12-07T20:35:19.076+0000] {logging_mixin.py:188} INFO - Fetching air quality data...
+[2026-12-07T20:35:19.431+0000] {logging_mixin.py:188} INFO - Building Kafka messages...
+[2026-12-07T20:35:19.434+0000] {logging_mixin.py:188} INFO - Weather records: 288
+[2026-12-07T20:35:19.434+0000] {logging_mixin.py:188} INFO - Air quality records: 288
+[2026-12-07T20:35:19.435+0000] {logging_mixin.py:188} INFO - Total messages to send: 576
+[2026-12-07T20:35:19.443+0000] {logging_mixin.py:188} INFO - Waiting for Kafka delivery confirmations...
+[2026-12-07T20:35:19.776+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-12-07T20:35:19.777+0000] {logging_mixin.py:188} INFO - KAFKA DELIVERY SUMMARY
+[2026-12-07T20:35:19.778+0000] {logging_mixin.py:188} INFO - {
+    "collection_started_at_utc": "2026-12-07T20:35:18.729151+00:00",
+    "total_messages": 576,
+    "delivered_messages": 576,
+    "failed_messages": 0,
+    "remaining_messages": 0,
+    "weather_records": 288,
+    "air_quality_records": 288,
+    "cities": 6,
+    "expected_weather_records": 288,
+    "expected_air_quality_records": 288
+}
+[2026-12-07T20:35:19.778+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-12-07T20:35:19.779+0000] {logging_mixin.py:188} INFO - Collection completed successfully.
+[2026-12-07T20:35:19.780+0000] {logging_mixin.py:188} INFO - Producer finished successfully.
+[2026-12-07T20:35:19.780+0000] {python.py:202} INFO - Done. Returned value was: {'collection_started_at_utc': '2026-12-07T20:35:18.729151+00:00', 'total_messages': 576, 'delivered_messages': 576, 'failed_messages': 0, 'remaining_messages': 0, 'weather_records': 288, 'air_quality_records': 288, 'cities': 6, 'expected_weather_records': 288, 'expected_air_quality_records': 288}
+[2026-12-07T20:35:19.805+0000] {taskinstance.py:1149} INFO - Marking task as SUCCESS. dag_id=eem_pipeline_monitor, task_id=run_producer, execution_date=20261207T201420, start_date=20261207T203518, end_date=20261207T203519
+[2026-12-07T20:35:19.830+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-12-07T20:35:19.853+0000] {taskinstance.py:3312} INFO - 1 downstream tasks scheduled from follow-on schedule check

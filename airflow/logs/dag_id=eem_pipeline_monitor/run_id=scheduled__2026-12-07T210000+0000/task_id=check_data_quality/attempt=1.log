@@ -1,0 +1,21 @@
+[2026-12-07T22:00:31.409+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: eem_pipeline_monitor.check_data_quality scheduled__2026-12-07T21:00:00+00:00 [queued]>
+[2026-12-07T22:00:31.418+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: eem_pipeline_monitor.check_data_quality scheduled__2026-12-07T21:00:00+00:00 [queued]>
+[2026-12-07T22:00:31.419+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 2
+[2026-12-07T22:00:31.431+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): check_data_quality> on 2026-12-07 21:00:00+00:00
+[2026-12-07T22:00:31.436+0000] {standard_task_runner.py:60} INFO - Started process 1721 to run task
+[2026-12-07T22:00:31.439+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'eem_pipeline_monitor', 'check_data_quality', 'scheduled__2026-12-07T21:00:00+00:00', '--job-id', '30', '--raw', '--subdir', 'DAGS_FOLDER/eem_pipeline_monitor.py', '--cfg-path', '/tmp/tmpv87v495z']
+[2026-12-07T22:00:31.441+0000] {standard_task_runner.py:88} INFO - Job 30: Subtask check_data_quality
+[2026-12-07T22:00:31.492+0000] {task_command.py:423} INFO - Running <TaskInstance: eem_pipeline_monitor.check_data_quality scheduled__2026-12-07T21:00:00+00:00 [running]> on host f7a0453de359
+[2026-12-07T22:00:31.697+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='eem' AIRFLOW_CTX_DAG_ID='eem_pipeline_monitor' AIRFLOW_CTX_TASK_ID='check_data_quality' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T21:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-07T21:00:00+00:00'
+[2026-12-07T22:00:31.698+0000] {logging_mixin.py:188} INFO - Running final data quality checks...
+[2026-12-07T22:00:31.705+0000] {logging_mixin.py:188} INFO - Total records: 288
+[2026-12-07T22:00:31.706+0000] {logging_mixin.py:188} INFO - Distinct cities: 6
+[2026-12-07T22:00:31.706+0000] {logging_mixin.py:188} INFO - Temperature records: 288
+[2026-12-07T22:00:31.707+0000] {logging_mixin.py:188} INFO - PM2.5 records: 288
+[2026-12-07T22:00:31.708+0000] {logging_mixin.py:188} INFO - US AQI records: 288
+[2026-12-07T22:00:31.708+0000] {logging_mixin.py:188} INFO - Latest update: 2026-12-07 22:00:11.446102+00:00
+[2026-12-07T22:00:31.709+0000] {logging_mixin.py:188} INFO - Data quality checks passed.
+[2026-12-07T22:00:31.709+0000] {python.py:202} INFO - Done. Returned value was: None
+[2026-12-07T22:00:31.720+0000] {taskinstance.py:1149} INFO - Marking task as SUCCESS. dag_id=eem_pipeline_monitor, task_id=check_data_quality, execution_date=20261207T210000, start_date=20261207T220031, end_date=20261207T220031
+[2026-12-07T22:00:31.773+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-12-07T22:00:31.797+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check

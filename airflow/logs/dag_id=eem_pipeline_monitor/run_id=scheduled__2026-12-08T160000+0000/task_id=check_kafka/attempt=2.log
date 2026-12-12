@@ -1,0 +1,45 @@
+[2026-12-08T17:05:08.362+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: eem_pipeline_monitor.check_kafka scheduled__2026-12-08T16:00:00+00:00 [queued]>
+[2026-12-08T17:05:08.373+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: eem_pipeline_monitor.check_kafka scheduled__2026-12-08T16:00:00+00:00 [queued]>
+[2026-12-08T17:05:08.374+0000] {taskinstance.py:2193} INFO - Starting attempt 2 of 2
+[2026-12-08T17:05:08.392+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): check_kafka> on 2026-12-08 16:00:00+00:00
+[2026-12-08T17:05:08.397+0000] {standard_task_runner.py:60} INFO - Started process 536 to run task
+[2026-12-08T17:05:08.401+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'eem_pipeline_monitor', 'check_kafka', 'scheduled__2026-12-08T16:00:00+00:00', '--job-id', '88', '--raw', '--subdir', 'DAGS_FOLDER/eem_pipeline_monitor.py', '--cfg-path', '/tmp/tmpn8bj8fmi']
+[2026-12-08T17:05:08.403+0000] {standard_task_runner.py:88} INFO - Job 88: Subtask check_kafka
+[2026-12-08T17:05:08.458+0000] {task_command.py:423} INFO - Running <TaskInstance: eem_pipeline_monitor.check_kafka scheduled__2026-12-08T16:00:00+00:00 [running]> on host f7a0453de359
+[2026-12-08T17:05:09.076+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='eem' AIRFLOW_CTX_DAG_ID='eem_pipeline_monitor' AIRFLOW_CTX_TASK_ID='check_kafka' AIRFLOW_CTX_EXECUTION_DATE='2026-12-08T16:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-08T16:00:00+00:00'
+[2026-12-08T17:05:09.080+0000] {logging_mixin.py:188} INFO - Checking Kafka connection...
+[2026-12-08T17:05:13.075+0000] {taskinstance.py:2731} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/opt/airflow/dags/eem_pipeline_monitor.py", line 62, in check_kafka
+    with socket.create_connection(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 827, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 444, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 414, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 200, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 217, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/eem_pipeline_monitor.py", line 69, in check_kafka
+    raise RuntimeError(
+RuntimeError: Cannot connect to Kafka: [Errno -2] Name or service not known
+[2026-12-08T17:05:13.094+0000] {taskinstance.py:1149} INFO - Marking task as FAILED. dag_id=eem_pipeline_monitor, task_id=check_kafka, execution_date=20261208T160000, start_date=20261208T170508, end_date=20261208T170513
+[2026-12-08T17:05:13.380+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 88 for task check_kafka (Cannot connect to Kafka: [Errno -2] Name or service not known; 536)
+[2026-12-08T17:05:13.395+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-12-08T17:05:13.415+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check
